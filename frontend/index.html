@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WearFlow</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="earphone" aria-hidden="true">🎧</span>
+      <div>
+        <h1>WearFlow</h1>
+        <p>AI Workflow Agent</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="backendStatus" class="backend-status online">online</span>
+      <button id="micBtn" class="icon-btn" type="button" title="语音输入">🎙️</button>
+      <button id="ttsBtn" class="icon-btn active" type="button" title="语音播报">🔊</button>
+      <div class="speed-group" role="group" aria-label="模拟速度">
+        <button class="speed-btn active" data-speed="1" type="button">1x</button>
+        <button class="speed-btn" data-speed="10" type="button">10x</button>
+        <button class="speed-btn" data-speed="30" type="button">30x</button>
+        <button class="speed-btn" data-speed="60" type="button">60x</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel workflow-panel">
+      <div class="panel-head">
+        <h2>Scenario</h2>
+        <div class="scenario-group" role="group" aria-label="场景">
+          <button id="fitnessBtn" class="scenario-btn" type="button">Fitness</button>
+          <button id="cookingBtn" class="scenario-btn" type="button">Cooking</button>
+        </div>
+      </div>
+
+      <div class="workflow-meta">
+        <span id="workflowTitle" class="meta-title">没有活跃 Workflow</span>
+        <span id="workflowStatus" class="status-badge">idle</span>
+        <span id="speedLabel" class="speed-label">1x</span>
+      </div>
+
+      <div id="taskList" class="task-list"></div>
+
+      <div class="current-card">
+        <div class="current-label">Current Task</div>
+        <div id="currentName" class="current-name">--</div>
+        <div class="remaining-row">
+          <span id="remaining" class="remaining">00:00</span>
+          <span id="nextTask" class="next-task">--</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn" class="control-btn primary" type="button">开始</button>
+        <button id="pauseResumeBtn" class="control-btn" type="button">暂停</button>
+        <button id="skipBtn" class="control-btn" type="button">跳过</button>
+        <button id="completeBtn" class="control-btn" type="button">完成</button>
+        <button id="extendBtn" class="control-btn accent" type="button">+5分</button>
+        <button id="shortenBtn" class="control-btn" type="button">-2分</button>
+        <button id="cancelBtn" class="control-btn danger" type="button">取消</button>
+      </div>
+    </section>
+
+    <section class="panel chat-panel">
+      <div class="panel-head">
+        <h2>Interaction</h2>
+      </div>
+      <div id="messages" class="messages"></div>
+      <div class="quick-row">
+        <button class="quick-btn" data-prompt="帮我安排30分钟上肢、20分钟下肢、10分钟拉伸" type="button">训练计划</button>
+        <button class="quick-btn" data-prompt="我要慢跑30分钟" type="button">慢跑30分钟</button>
+        <button class="quick-btn" data-prompt="我已经切好番茄了" type="button">切好番茄</button>
+        <button class="quick-btn" data-prompt="再给我5分钟" type="button">+5分钟</button>
+        <button class="quick-btn" data-prompt="下一步是什么" type="button">下一步</button>
+      </div>
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" type="text" placeholder="输入你的目标或指令" autocomplete="off">
+        <button class="send-btn" type="submit">发送</button>
+      </form>
+      <div id="voiceHint" class="voice-hint hidden">正在聆听...</div>
+    </section>
+  </main>
+
+  <section class="panel log-panel">
+    <div class="panel-head">
+      <h2>Agent Event Log</h2>
+      <span id="eventCount" class="event-count">0 events</span>
+    </div>
+    <div id="eventLog" class="event-log"></div>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>
